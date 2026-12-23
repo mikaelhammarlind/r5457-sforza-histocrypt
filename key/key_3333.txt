@@ -1,0 +1,8 @@
+a='T - C',e='4 L. D',i='# O V',o='ol op o#',u='CT Cll r',b='Cb ll',c='+ L',d='= N N.',f='NN -o-',g='lo +ll',l='6 v7',m='o- o_',n='M H',p='o G',r='=T J',s='E id',t='I .l',z='T:',q='#p'
+Words: qp=che, qz=como, qzb=non, "q="=per, 22=et, q"=quello
+Nulls: 9- tt tttp bz (inferred from sense)
+Label descriptions: T plain T; - bar; C reversed c; 4 lightning-shaped h; L. = L with dot; D barred =; # double cross; O caret; V v;
+ol = o-|; op = o with long looped tail; o# = o with double cross; CT = c joined to T; Cll = c joined to ||; r = bar with two uprights, tail below;
+Cb = c with tail; ll = two strokes; + cross; L plain L; = two bars; N pi (N. dotted); NN = pi with one slanted leg; -o- bar over o;
+lo = stroke+o; +ll = cross with double upright; 6 = o with ascender; v7 = triangle; o- , o_ = o on a bar; M = o+o; H = loop-cross-loop;
+o circle; G caret with dot; =T bars over T; J T with dot; E |= ; id = inverted T with dot; I =| ; .l = dotted |- ; T: = T with two dots.
