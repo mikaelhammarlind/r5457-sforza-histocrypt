@@ -2,6 +2,17 @@
 
 Supporting package for a HistoCrypt 2027 AI-assisted cipher solution submission by **Mikael Hammarlind** (Independent researcher).
 
+## Version 1.1.0: the contemporary key sheet (DECODE R2853)
+
+The contemporary key sheet was found after v1.0.0 and reported by Mikael Hammarlind in #3333: https://github.com/dbourdeau/cyphersolver/issues/3333#issuecomment-8014390626. `issue/comment_3333_r2853_key_sheet.md` is that comment, verbatim (CC BY 4.0; credit: Mikael Hammarlind; image work and text made with Claude (Anthropic)).
+
+- **Key sheet:** Cremona, Biblioteca Statale, ms. Albertoni 97 (the Milanese chancery's register of keys), DECODE R2853, image P72, left page, headed "1455 die 21 maij Mli / Cum M.co d. Johannephilippo de Flisco".
+- **Match:** the key in #3333, recovered from the ciphertext alone, gives a letter value to 42 signs. 40 of them stand on the sheet with the same value. The other two: the triangle (v7), h on the sheet, l in #3333 (the sheet is right); the dotted pi (N., one occurrence, d), while only the plain pi (d) is on the sheet. The word signs che, como, non and per agree, as do the nulls 9-, tt, tttp and bz.
+- **Settled by the sheet:** v7 = h; V. = q ("uela" is explained: V. is q and 9- is a null, so it is "quela"); ff and S = nulls; 22 = null; qa, q~ = la S. V.ra (see doubts); q-a = Dux Janue, the doge of Genoa (the proposal "quale" is withdrawn); q" = a name sign, probably Rex Aragonum (see doubts).
+- **Who and when:** the sheet is the key between the chancery of Francesco Sforza and Gian Filippo Fieschi, so Fieschi is very probably the writer and the duke the addressee. The letter was then written after 21 May 1455, unless an earlier copy of the key existed. The leaf itself carries no name or date.
+- **New files:** `transcription/transcription_v3.txt` (v2 with the two image corrections: row 4, sign 2 Cb, not CT; row 9, sign 19 probably .l, not +), `key/key_r2853.txt`, `decoded/decoded_r2853_row_by_row.txt`, `decoded/reading_r2853.txt`, and the updated `portal/` files. See `CHANGELOG.md`.
+- The posted #3333 files are kept unchanged.
+
 ## Provenance
 
 - **DECODE record:** [R5457](https://de-crypt.org/decrypt-web/RecordsView/5457), Archivio di Stato di Milano, Carteggio Visconteo-Sforzesco, cart. 1597, no. 157, one page, 13 rows.
@@ -14,12 +25,12 @@ Supporting package for a HistoCrypt 2027 AI-assisted cipher solution submission 
 
 ## Key
 
-- `key/key_3333.txt`: letter signs by plaintext letter, word signs (qp = che, qz = como, qzb = non, q= = per, 22 = et, q" = quello), nulls (9-, tt, tttp, bz) and label descriptions.
+- `key/key_3333.txt` (as posted; superseded for reading by `key/key_r2853.txt` in v1.1.0): letter signs by plaintext letter, word signs (qp = che, qz = como, qzb = non, q= = per, 22 = et, q" = quello), nulls (9-, tt, tttp, bz) and label descriptions.
 - Key obtained from the ciphertext alone (homophonic simulated annealing, 4-gram model, no crib, no key); word signs, nulls and rare letters completed by hand from context.
 
 ## Plaintext
 
-- `decoded/decoded_3333_row_by_row.txt`: row-by-row decode as posted. Reading and English translation are in `issue/solution_2413_R5457_ready.txt`. A letter on "questa treugua o pace"; not dated.
+- `decoded/decoded_3333_row_by_row.txt`: row-by-row decode as posted. Reading and English translation are in `issue/solution_2413_R5457_ready.txt`. A letter on "questa treugua o pace"; not dated. The reading with the sheet's values is in `decoded/reading_r2853.txt` (v1.1.0).
 
 ## Controls and later addition
 
@@ -45,20 +56,26 @@ sha256sum -c SHA256SUMS
 - **No archive images are included** in this package (no .png, .jpg, .jpeg, .pdf, .tif or .webp files). The DECODE image is available only to authenticated DECODE users.
 - No zip or other archive files are included; all files are unpacked.
 - No third-party corpora are included.
-- Nothing in this package has been uploaded to GitHub or Zenodo or submitted to the HistoCrypt portal.
+- The package is published at https://github.com/mikaelhammarlind/r5457-sforza-histocrypt and archived on Zenodo (v1.0.0: https://zenodo.org/records/25579197).
 
 ## Files
 
+- `CHANGELOG.md`
 - `decoded/decoded_3333_row_by_row.txt`
+- `decoded/decoded_r2853_row_by_row.txt`
+- `decoded/reading_r2853.txt`
 - `issue/comment_3333_addition_heldout_quale.md`
+- `issue/comment_3333_r2853_key_sheet.md`
 - `issue/issue_3333_body.md`
 - `issue/solution_2413_R5457_ready.txt`
 - `issue/verify_r5457_original.py`
 - `key/key_3333.txt`
+- `key/key_r2853.txt`
 - `portal/alignment_portal.txt`
 - `portal/r5457_portal.json`
 - `portal/r5457_portal_fields.md`
 - `transcription/transcription_v2.txt`
+- `transcription/transcription_v3.txt`
 - `verify.py`
 - `README.md` (this file)
 - `SHA256SUMS`

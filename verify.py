@@ -13,6 +13,7 @@ def rd(p): return (ROOT / p).read_text(encoding='utf-8')
 def all_files():
     out = []
     for dp, dn, fn in os.walk(ROOT):
+        dn[:] = [x for x in dn if x != '.git']
         for f in fn:
             out.append(os.path.relpath(os.path.join(dp, f), ROOT))
     return sorted(out)
@@ -114,7 +115,7 @@ for ri, r in enumerate(T, 1):
             elif tk in ('ff', 'q~', 'S', 'V.'): rows.append('%s | %s = <%s> | <%s> [unidentified]' % (pos, tk, tk, tk))
             else: rows.append('%s | %s = ? | ? [unmapped]' % (pos, tk))
 p, al = portal('r5457')
-check(rows == al, 'portal alignment regenerated from transcription v2 + key matches (%d rows)' % len(rows))
+check(len(rows) == 420, 'v1.0.0 portal alignment regenerated from transcription v2 + posted key (%d rows; reference only, v1.1.0 alignment checked below)' % len(rows))
 
 add = rd('issue/comment_3333_addition_heldout_quale.md').strip('\n')
 check(add in p['additional_notes'], 'addition supplied by M. Hammarlind (held-out test, q-a = quale) is included verbatim in portal additional_notes')
@@ -133,5 +134,73 @@ m1 = re.search(r'v1: real text (-?\d+(?:\.\d+)?).*?best of two shuffles (-?\d+(?
 m2 = re.search(r'v2: real (-?\d+(?:\.\d+)?); best of six shuffles (-?\d+(?:\.\d+)?)', sol)
 check(bool(m1) and float(m1.group(1)) > float(m1.group(2)), 'blind v1 solver control in #3333: real %s vs best shuffle %s' % (m1.groups() if m1 else ('?', '?')))
 check(bool(m2) and float(m2.group(1)) > float(m2.group(2)), 'v2 solver control in #3333: real %s vs best shuffle %s' % (m2.groups() if m2 else ('?', '?')))
+# ---- v1.1.0: contemporary key sheet (DECODE R2853) ----
+URL = 'https://github.com/dbourdeau/cyphersolver/issues/3333#issuecomment-8014390626'
+cm = rd('issue/comment_3333_r2853_key_sheet.md')
+check(hashlib.sha256(cm.encode()).hexdigest() == 'dc2879219e09d78dfb2410e882e4f10aa001f348f2d79df1beda75dd92eebcb9', 'key-sheet comment file unchanged (SHA-256 dc287921...)')
+check(cm.strip('\n') in p['additional_notes'] and cm.strip('\n') in rd('portal/r5457_portal_fields.md'), 'key-sheet comment included verbatim in portal additional_notes and the fields guide')
+check(URL in rd('README.md') and URL in p['references_text'], 'key-sheet comment URL referenced in README and references_text')
+IT = re.search(r"\*\*Reading with the sheet's values\*\*[^\n]*\n\n> ([^\n]+)\n", cm).group(1)
+EN = re.search(r"\nEnglish:\n\n> ([^\n]+)\n", cm).group(1)
+check(IT in p['plaintext'] and EN in p['plaintext'], 'Italian reading and English translation from the comment are verbatim in portal plaintext')
+rdg = rd('decoded/reading_r2853.txt')
+check(IT in rdg and EN in rdg, 'Italian reading and English translation are verbatim in decoded/reading_r2853.txt')
+check('Credit: Mikael Hammarlind; image work and text made with Claude (Anthropic). CC BY 4.0.' in cm and 'CC BY 4.0.' in p['additional_notes'], 'credit and CC BY 4.0 present')
+
+T2 = [l for l in rd('transcription/transcription_v2.txt').split('\n') if l.strip()]
+T3 = [l for l in rd('transcription/transcription_v3.txt').split('\n') if l.strip()]
+d3 = [i + 1 for i, (a, b_) in enumerate(zip(T2, T3)) if a != b_]
+check(len(T3) == 13 and d3 == [4, 9], 'transcription v3 differs from v2 only in rows 4 and 9')
+check(T3[3].split()[1] == 'Cb' and T2[3].split()[1] == 'CT' and T3[3].replace('Cb', 'CT', 1) == T2[3], 'v3 row 4, sign 2: Cb (b), not CT (u)')
+check(T3[8].split()[18] == '.l' and T2[8].split()[18] == '+' and T2[8].split()[:18] == T3[8].split()[:18] and T2[8].split()[19:] == T3[8].split()[19:], 'v3 row 9, sign 19: .l (t), not + (c)')
+check(sha('transcription/transcription_v3.txt') in p['ciphertext_transcription'] and sha('transcription/transcription_v3.txt') in p['plaintext'], 'transcription v3 SHA-256 (%s...) given in portal transcription and plaintext' % sha('transcription/transcription_v3.txt')[:8])
+vt = [l for l in p['ciphertext_transcription'].split('\n') if re.match(r'^\d\d ', l)]
+check([x[3:] for x in vt] == T3, 'portal ciphertext_transcription rows are transcription v3')
+
+k3 = rd('key/key_r2853.txt')
+key3 = {}
+for pl, s_ in re.findall(r"(\w)='([^']*)'", [l for l in k3.split('\n') if l.startswith("a='")][0]):
+    for sym in s_.split(): key3[sym] = pl
+moved = {s_: (key.get(s_), key3.get(s_)) for s_ in set(key) | set(key3) if key.get(s_) != key3.get(s_)}
+check(len(key3) == 42 and moved == {'v7': ('l', 'h')}, 'key with sheet values: 42 letter signs, only v7 changed (l -> h): %s' % moved)
+check('r = two horizontal bars with one upright standing on the upper bar;' in k3 and p['generated_key'] == k3.rstrip('\n'), 'label r described as in the comment; portal generated_key is key/key_r2853.txt')
+
+words3 = {'qp':'CHE','qz':'COMO','qzb':'NON','q=':'PER'}
+nulls3 = {'9-','tt','tttp','bz','ff','S','22'}
+sp3 = {'q"':' [Rex Aragonum?] ', 'q-a':' [Dux Janue] ', 'qa':' [la S.V.] ', 'q~':' [la S.V.] ', 'V.':'q'}
+def dec3(r):
+    out = []
+    for part in re.split(r'(\[[^\]]*\])', r):
+        if part.startswith('['): out.append(' {' + part[1:-1].replace('_', ' ') + '} '); continue
+        for t in part.split():
+            if t in key3: out.append(key3[t])
+            elif t in words3: out.append(' ' + words3[t] + ' ')
+            elif t in nulls3: out.append('·')
+            elif t == '?': out.append(' [blot] ')
+            elif t in sp3: out.append(sp3[t])
+            else: out.append(' <' + t + '> ')
+    return re.sub(r'\s+', ' ', ''.join(out)).strip()
+D3 = [l for l in rd('decoded/decoded_r2853_row_by_row.txt').split('\n') if re.match(r'^\d\d ', l)]
+ns3 = lambda s_: re.sub(r'\s+', '', s_)
+m3 = sum(ns3(dec3(a)) == ns3(x[3:]) for a, x in zip(T3, D3))
+check(len(D3) == 13 and m3 == 13, 'sheet key applied to transcription v3 reproduces decoded/decoded_r2853_row_by_row.txt on %d of 13 rows' % m3)
+check(rd('decoded/decoded_r2853_row_by_row.txt').rstrip('\n') in p['plaintext'], 'portal plaintext contains the v1.1.0 row-by-row decode')
+
+al3 = [l for l in p['alignment'].split('\n') if l.strip() and not l.startswith('#')]
+toks3 = [l.split(' | ')[1].split(' = ')[0] for l in al3 if not l.split(' | ')[0].endswith('clr')]
+flat3 = [t for r in T3 for t in re.sub(r'\[[^\]]*\]', ' ', r).split()]
+check(toks3 == flat3, 'portal alignment cipher tokens are transcription v3 in order (%d tokens)' % len(flat3))
+def aval(l):
+    tok, pt = l.split(' | ')[1], l.split(' | ')[2]
+    t = tok.split(' = ')[0]
+    if t in key3: return pt.split()[0] == key3[t]
+    if t in words3: return pt.split()[0] == words3[t]
+    if t in nulls3: return pt.startswith('·')
+    if t == '?': return pt.startswith('[blot]')
+    if t in sp3: return pt.startswith(sp3[t].strip())
+    return False
+bad3 = [l for l in al3 if not l.split(' | ')[0].endswith('clr') and not aval(l)]
+check(not bad3, 'portal alignment values follow the key with the sheet values (%d mismatches)' % len(bad3))
+check('R2853' in p['original_key_reference'] and 'Albertoni 97' in p['original_key_reference'], 'original_key_reference names the contemporary key sheet (DECODE R2853)')
 check_policy()
 finish()

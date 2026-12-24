@@ -1,0 +1,27 @@
+# DECODE R5457 key with the values of the contemporary key sheet (Cremona, Biblioteca Statale,
+# ms. Albertoni 97, DECODE R2853, image P72, left page). Based on key/key_3333.txt (the key recovered
+# from the ciphertext alone, kept unchanged in this package); changes are listed below.
+a='T - C',e='4 L. D',i='# O V',o='ol op o#',u='CT Cll r',b='Cb ll',c='+ L',d='= N N.',f='NN -o-',g='lo +ll',h='v7',l='6',m='o- o_',n='M H',p='o G',r='=T J',s='E id',t='I .l',z='T:',q='#p'
+Words: qp=che, qz=como, qzb=non, "q="=per
+Name and address signs (sheet): q-a = Dux Janue (the doge of Genoa); q" = a name sign, probably Rex Aragonum (see doubts); qa, q~ = la S. V.ra (see doubts)
+Letter sign read on the sheet: V. = q
+Nulls: 9- tt tttp bz ff S 22 (ff, S and 22 are nulls on the sheet; 22 was read et in #3333)
+Label descriptions: T plain T; - bar; C reversed c; 4 lightning-shaped h; L. = L with dot; D barred =; # double cross; O caret; V v;
+ol = o-|; op = o with long looped tail; o# = o with double cross; CT = c joined to T; Cll = c joined to ||; r = two horizontal bars with one upright standing on the upper bar;
+Cb = c with tail; ll = two strokes; + cross; L plain L; = two bars; N pi (N. dotted); NN = pi with one slanted leg; -o- bar over o;
+lo = stroke+o; +ll = cross with double upright; 6 = o with ascender; v7 = triangle; o- , o_ = o on a bar; M = o+o; H = loop-cross-loop;
+o circle; G caret with dot; =T bars over T; J T with dot; E |= ; id = inverted T with dot; I =| ; .l = dotted |- ; T: = T with two dots.
+
+Changes from key/key_3333.txt, as stated in https://github.com/dbourdeau/cyphersolver/issues/3333#issuecomment-8014390626 :
+- The ciphertext-only key gives a letter value to 42 signs. 40 of them stand on the sheet with the same value.
+- v7 (triangle): the sheet has h, #3333 has l. The sheet is right. Moved from l to h.
+- N. (dotted pi, one occurrence, d): only the plain pi (d) is on the sheet. Kept as d.
+- The word signs che, como, non and per agree. So do the nulls 9-, tt, tttp and bz.
+- V.: unread in #3333; q on the sheet. "uela" is explained: V. is q and 9- is a null, so it is "quela".
+- ff, S: unread in #3333; nulls on the sheet.
+- 22: et in #3333; null on the sheet.
+- qa, q~: "V.S.?" / unread in #3333; la S. V.ra on the sheet (see doubts).
+- q-a: name, later "quale" in #3333; Dux Janue, the doge of Genoa, on the sheet. The proposal "quale" for q-a is withdrawn.
+- q": quello in #3333; a name sign, probably Rex Aragonum (see doubts).
+- Label r: described wrongly in #3333. It is two horizontal bars with one upright standing on the upper bar. The sheet has this sign as the third u.
+- Transcription corrections from the image: row 4, sign 2 is Cb (b), not CT (u): "obligar a", not "ouligara". Row 9, sign 19 is probably .l (t), not + (c): "stato", not "staco". The second t on the sheet has the same shape.

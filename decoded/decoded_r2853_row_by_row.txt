@@ -1,0 +1,18 @@
+# DECODE R5457, row-by-row decode with the values of the contemporary key sheet
+# (Cremona, Biblioteca Statale, ms. Albertoni 97, DECODE R2853, image P72, left page),
+# applied to transcription v3 (SHA-256 2d3d80f43ccf0d04b3185153c4f302c0af54fabdd67d15d5fcd35f633fedea25).
+# { } = clear text on the leaf, · = null (9-, tt, tttp, bz, ff, S, 22), [ ] = supplied or name sign, [blot] = ?.
+# Word signs in capitals. Generated mechanically from transcription v3 and the key with the sheet's values.
+01 {io non so}· COMO stiaquesta·treugua·opace·etmolto
+02 meda·pensar·ereputandosi [la S.V.] ·inimico·de [Rex Aragonum?] ·
+03 {me pare habiate a pensar qualche cosa questo dico}· CHE poi CHE io NON miuolsi·
+04 obligara [Rex Aragonum?] ·{como per magco domino fu la sv informata}·mehepoistato
+05 ·datoadintender PER lo [Dux Janue] CHE seeraforadesperan
+06 zadetreuguaepace·{et poy}tuto·inuno·trato·
+07 seheconclusa·pensamo [la S.V.] COMO iomedebeacontener
+08 PER CHE {sono intrato}·io NON deside [blot] oaltro CHE farcosa CHE sia·
+09 benegrandezadelstatode [la S.V.] e·seguitaromni
+10 suopensericomandoe·consilio·diamemo··
+11 auiso [la S.V.] COMO inquesta·cosamehoagouern
+12 arsupplicandoq·uela CHE lecosetra [la S.V.] eme NON pa
+13 sano{saluo} PER tali CHE sianode [la S.V.] ·

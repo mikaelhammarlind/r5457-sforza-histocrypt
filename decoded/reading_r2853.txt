@@ -1,0 +1,12 @@
+DECODE R5457: reading with the values of the contemporary key sheet (DECODE R2853)
+
+Source: comment by Mikael Hammarlind in cyphersolver issue #3333, https://github.com/dbourdeau/cyphersolver/issues/3333#issuecomment-8014390626
+The reading and the English translation below are copied verbatim from that comment.
+
+Reading with the sheet's values ({ } = clear text on the leaf, [ ] = supplied or name sign)
+
+{Io non so} como stia questa treugua o pace, et molto me dà [a] pensar. E reputandosi [la S.V.] inimico de [Rex Aragonum?], {me pare habiate a pensar qualche cosa. Questo dico}, che, poi che io non mi volsi obligar a [Rex Aragonum?], {como per Magnifico domino fu la S.V. informata}, me he poi stato dato ad intender per lo [Dux Janue] che se era fora de speranza de treugua e pace, {et poy} tuto in uno trato se he conclusa. Pensa mo [la S.V.] como io me debea contener, perché {sono intrato}; io non desidero altro che far cosa che sia bene [e] grandeza del stato de [la S.V.] e seguitar omni suo penseri, comando e consilio. Dia me mo auiso [la S.V.] como in questa cosa me ho a gouernar, supplicando quela che le cose tra [la S.V.] e me non passano, {saluo} per tali che siano de [la S.V.].
+
+English:
+
+I do not know how this truce or peace stands, and it gives me much to think about. And since your Lordship is reputed an enemy of [the King of Aragon?], it seems to me that you have something to think about. I say this: that, after I would not bind myself to [the King of Aragon?], as your Lordship was informed by the Magnificent lord, I was then given to understand by the Doge of Genoa that there was no hope of truce and peace, and then all at once it was concluded. Let your Lordship now consider how I should conduct myself, because I have entered into this; I desire nothing other than to do what is for the good and greatness of your Lordship's state, and to follow your every thought, command and counsel. Let your Lordship now advise me how I am to manage this matter, begging you that the things between your Lordship and me go no further, except through such persons as are your Lordship's.
